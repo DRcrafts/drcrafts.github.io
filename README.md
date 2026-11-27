@@ -1,2 +1,2 @@
-# drcrafts.github.io
-Официальный сайт DRCraft Launcher
+# DRCraft
+Официальный сайт игрового клиента DRCraft.
