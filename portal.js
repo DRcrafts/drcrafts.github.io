@@ -5,6 +5,24 @@ const titles={home:'Главная',news:'Новости',download:'Лаунче
 function route(){const page=pages.includes(location.hash.slice(1))?location.hash.slice(1):'home';for(const section of sections)section.hidden=!(page==='home'?(section.id==='home'||section.classList.contains('features')||section.id==='news'):section.id===page);for(const a of document.querySelectorAll('header nav a,.portal-sidebar a')){const active=a.hash==='#'+page;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}document.title=titles[page]+' · DRCraft';window.scrollTo(0,0);}
 window.addEventListener('hashchange',route);
 route();
+// One release manifest drives both the launcher updater and website downloads.
+async function updateReleaseLinks(){
+ try{
+  const response=await fetch('launcher-version.json',{cache:'no-store'});if(!response.ok)return;
+  const manifest=await response.json(),version=manifest.latestVersion;
+  if(typeof version!=='string'||!/^\d+\.\d+\.\d+$/.test(version))return;
+  const names=[`DRCraft-Launcher-Setup-${version}.exe`,`DRCraft-Linux-${version}-x64.tar.gz`];
+  if(manifest.assets?.windows?.name!==names[0]||manifest.assets?.linux?.name!==names[1])return;
+  const links=document.querySelectorAll('#download .downloads a');
+  if(links.length!==2)return;
+  links.forEach((link,i)=>{link.href=`https://github.com/DRcrafts/drcrafts.github.io/releases/download/v${version}/${names[i]}`});
+  const label=document.querySelector('.portal-version');if(label)label.textContent='DRCraft '+version;
+  const detail=document.querySelector('#download > p');if(detail)detail.textContent=`DRCraft ${version} для Windows и Linux x64. Установщик Windows пока без цифровой подписи.`;
+ }catch{/* Keep the working release links when offline. */}
+}
+updateReleaseLinks();
+setInterval(()=>{if(!document.hidden)updateReleaseLinks()},60000);
+window.addEventListener('focus',updateReleaseLinks);
 let lastDownloadCheck=0,checkingDownloads=false;
 const countNode=$('download-count');
 const countStatus=document.createElement('small');countStatus.className='download-status';countStatus.setAttribute('aria-live','polite');countNode?.parentElement.append(countStatus);
