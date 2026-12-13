@@ -1,16 +1,16 @@
 {
   "minimumVersion": "1.3.1",
-  "latestVersion": "1.3.7",
+  "latestVersion": "1.3.9",
   "assets": {
     "windows": {
-      "name": "DRCraft-Launcher-Setup-1.3.7.exe",
-      "size": 171253760,
-      "sha256": "489afd6a4ec1e63320f4e43b5ccc3060311ae9b63962bdb5ddb06293a07fba34"
+      "name": "DRCraft-Launcher-Setup-1.3.9.exe",
+      "size": 265021440,
+      "sha256": "da50ab1d6009ef113c8d6b30cc9557bac5b9ce8ff92f1caa5dff86c980e725e6"
     },
     "linux": {
-      "name": "DRCraft-Linux-1.3.7-x64.tar.gz",
-      "size": 137039801,
-      "sha256": "d7cacbb49066dda4ec6f3e3ba1211d0c019c3aedfcc0930b5fb0013ec6bc1f55"
+      "name": "DRCraft-Linux-1.3.9-x64.tar.gz",
+      "size": 177063964,
+      "sha256": "c37778e3b7670f21f50a56ec37adf27bab9b4d805ad7dab0359cd8ec018b9613"
     }
   }
 }
