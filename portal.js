@@ -34,3 +34,12 @@ document.addEventListener('visibilitychange',()=>downloads());
 document.querySelectorAll('#download .downloads a').forEach(link=>link.addEventListener('click',()=>{countStatus.textContent='Ожидаем обновление статистики GitHub…';setTimeout(()=>downloads(),60000)}));
 async function ranking(){const node=$('ranking-list');if(!node)return;try{const r=await fetch('https://zxxdhxgeslsyzgyoeprm.supabase.co/rest/v1/rpc/site_playtime_rank',{method:'POST',headers:{apikey:'sb_publishable_cLgCasdVh3EOIh4ShhCh_A_7iI-QBiX','Content-Type':'application/json'},body:'{}'});if(!r.ok)throw Error();const rows=await r.json();node.replaceChildren();if(!rows.length)node.textContent='Пока нет участников рейтинга.';for(const [i,row] of rows.entries()){const el=document.createElement('div');el.className='ranking-row';for(const val of [i+1,row.nick,Math.floor(row.seconds/3600)+' ч '+Math.floor(row.seconds%3600/60)+' мин']){const cell=document.createElement('span');cell.textContent=val;el.append(cell)}node.append(el)}}catch{node.textContent='Рейтинг пока недоступен.'}}
 ranking();
+
+const copyDarslos = $('copy-darslos-address');
+copyDarslos?.addEventListener('click',async()=>{
+ const node=$('darslos-address');
+ if(!node)return;
+ try{await navigator.clipboard.writeText(node.textContent.trim());copyDarslos.textContent='Адрес скопирован';}
+ catch{const selection=window.getSelection(),range=document.createRange();range.selectNodeContents(node);selection?.removeAllRanges();selection?.addRange(range);copyDarslos.textContent='Адрес выделен';}
+ window.setTimeout(()=>{copyDarslos.textContent='Скопировать адрес';},2200);
+});
